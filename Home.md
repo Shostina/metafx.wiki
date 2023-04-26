@@ -7,7 +7,7 @@ The idea behind **MetaFX** is to introduce the feature extraction algorithm spec
 ![pipeline](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/pipeline.png)
 
 
-## Installation
+# Installation
 
 To run MetaFX,  one need to clone repo with all binaries and add them to PATH.
 
@@ -17,7 +17,7 @@ cd metafx_new
 export PATH=bin:$PATH
 ```
 
-##### Requirements:
+**Requirements:**
 * JRE 1.8 or higher
 * python3
 * python libraries listed in `requirements.txt` file. Can be installed using pip <br/>
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 Scripts have been tested under *Ubuntu 18.04 LTS* and *Ubuntu 20.04 LTS*, but should generally work on Linux/MacOS.
 
-## Running instructions
+# Running instructions
 
 To run **_MetaFX_** use the following syntax:
 
@@ -45,95 +45,95 @@ By running MetaFX a working directory is created (by default `./workDir/`).
 All intermediate files and final results are saved there.
 
 
-## MetaFX modules
+# MetaFX modules
 
 MetaFX is a toolbox with a lot of modules divided into three groups:
 
 ![idea](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/idea.png)
 
-### Unsupervised feature extraction pipelines
+## Unsupervised feature extraction pipelines
 
 There are pipelines aimed to extract features from metagenomic dataset without any prior knowledge about samples and their relations. Algorithms perform (pseudo-)assembly of samples separately and construct the de Bruijn graph common for all samples. Further, graph components are extracted as features and feature table is constructed.
 
-#### `metafx metafast`
+### `metafx metafast`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx metaspades`
+### `metafx metaspades`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-### Supervised feature extraction pipelines
+## Supervised feature extraction pipelines
 
 There are pipelines aimed to extract group-relevant features based on metadata about samples such as diagnosis, treatment, biochemical results, etc. Dataset is split into groups of samples based on provided metadata information and group-specific features are constructed based on de Bruijn graphs. The resulting features are combined into feature table.
 
 
-#### `metafx unique`
+### `metafx unique`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx stats`
+### `metafx stats`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx colored`
+### `metafx colored`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
 
-### Methods for classification and interpretation
+## Methods for classification and interpretation
 
 There are pipelines for analysis of the feature extraction results. Methods for samples similarity visualisation and training machine learning models are implemented. Classification models can be trained to predict samples' properties based on extracted features and to efficiently process new samples from the same environment.
 
 
-#### `metafx pca`
+### `metafx pca`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx fit`
+### `metafx fit`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx predict`
+### `metafx predict`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx fit_predict`
+### `metafx fit_predict`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx cv`
+### `metafx cv`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
-#### `metafx calc_features`
+### `metafx calc_features`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
 
 
-## Examples
+# Examples
 
 Minimal example is provided in the [README page](https://github.com/ivartb/metafx_new#examples).
 
