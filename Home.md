@@ -93,7 +93,7 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 
 Example of the resulting heatmap with dendrogram:
 
-![example_metafast](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/dist_matrix_heatmap.png)
+<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/dist_matrix_heatmap.png" alt="example_metafast" height="300">
 
 
 ### `metafx metaspades`
