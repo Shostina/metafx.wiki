@@ -57,15 +57,61 @@ There are pipelines aimed to extract features from metagenomic dataset without a
 
 ### `metafx metafast`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs unsupervised feature extraction and distance estimation via MetaFast (https://github.com/ctlab/metafast/).
+
+~~~shell
+metafx metafast -t 2 -m 2G -w wd_metafast -k 21 -i test_data/test*.fastq.gz -b1 100 -b2 500
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filenames&gt;|list of reads files from single environment. FASTQ, FASTA, gzip- or bzip2-compressed [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+|**-l**, **--min-seq-len** &lt;int&gt;|minimal sequence length to be added to a component (in nucleotides) [default: 100]|
+|**-b1**, **--min-comp-size** &lt;int&gt;|minimum size of extracted components (features) in k-mers [default: 1000]|
+|**-b2**, **--max-comp-size** &lt;int&gt;|maximum size of extracted components (features) in k-mers [default: 10000]|
+
+
+**Output files**
+
+For backward compatibility with _supervised_ feature extraction, every sample belongs to category _**all**_.
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_metafast/categories_samples.tsv  |tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_metafast/samples_categories.tsv  |tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_metafast/feature_table.tsv       |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_metafast/contigs_all/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metafast/matrices/dist_matrix_<DATE_TIME>.txt|Distance matrix between every pair of samples built over feature table using Bray-Curtis dissimilarity|
+|wd_metafast/matrices/dist_matrix_<DATE_TIME>_heatmap.png|Heatmap and dendrogram of samples based on distance matrix|
+
+Example of the resulting heatmap with dendrogram:
+
+![example_metafast](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/dist_matrix_heatmap.png)
+
 
 ### `metafx metaspades`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 ## Supervised feature extraction pipelines
 
@@ -75,20 +121,51 @@ There are pipelines aimed to extract group-relevant features based on metadata a
 ### `metafx unique`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
 
 ### `metafx stats`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
 
 ### `metafx colored`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
 
 
 ## Methods for classification and interpretation
@@ -99,38 +176,103 @@ There are pipelines for analysis of the feature extraction results. Methods for 
 ### `metafx pca`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
 
 ### `metafx fit`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 ### `metafx predict`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 ### `metafx fit_predict`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 ### `metafx cv`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 ### `metafx calc_features`
 
 TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+
+**Input parameters**
+
+|parameter                      |description                    |
+|:------------------------------|:------------------------------|
+|||
+
+**Output files**
+
+|file                           |description                    |
+|:------------------------------|:------------------------------|
+|||
+
 
 
 # Examples
