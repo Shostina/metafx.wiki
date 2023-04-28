@@ -146,20 +146,36 @@ There are pipelines aimed to extract group-relevant features based on metadata a
 
 ### `metafx unique`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs supervised feature extraction using group-specific k-mers.
 
+~~~shell
+metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+|**--min-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: 2]|
+|**--max-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: #{samples in category}/2 + 1]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_unique/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_unique/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_unique/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_unique/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+
 
 ### `metafx stats`
 
