@@ -76,6 +76,7 @@ metafx metafast -t 2 -m 2G -w wd_metafast -k 21 -i test_data/test*.fastq.gz -b1 
 |**-l**, **--min-seq-len** &lt;int&gt;|minimal sequence length to be added to a component (in nucleotides) [default: 100]|
 |**-b1**, **--min-comp-size** &lt;int&gt;|minimum size of extracted components (features) in k-mers [default: 1000]|
 |**-b2**, **--max-comp-size** &lt;int&gt;|maximum size of extracted components (features) in k-mers [default: 10000]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
 
 
 **Output files**
@@ -93,24 +94,49 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 
 Example of the resulting heatmap with dendrogram:
 
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/dist_matrix_heatmap.png" alt="example_metafast" height="300">
+<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/metafast_heatmap.png" alt="example_metafast" height="300">
 
 
 ### `metafx metaspades`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs unsupervised feature extraction and distance estimation via metaSpades (https://cab.spbu.ru/software/meta-spades/)
+
+~~~shell
+metafx metaspades -t 2 -m 4G -w wd_metaspades -k 21 -i test_data/test_*.fastq.gz -b1 500 -b2 5000
+~~~
+
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filenames&gt;|list of PAIRED-END reads files from single environment. FASTQ, FASTA, gzip-compressed [mandatory]|
+|**--separate**                      |if TRUE use every spades contig as a separate feature (**_-l_**, **_-b1_**, **_-b2_** ignored) [default: False]|
+|**-l**, **--min-seq-len** &lt;int&gt;|minimal sequence length to be added to a component (in nucleotides) [default: 100]|
+|**-b1**, **--min-comp-size** &lt;int&gt;|minimum size of extracted components (features) in k-mers [default: 1000]|
+|**-b2**, **--max-comp-size** &lt;int&gt;|maximum size of extracted components (features) in k-mers [default: 10000]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+For backward compatibility with _supervised_ feature extraction, every sample belongs to category _**all**_.
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_metaspades/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_metaspades/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_metaspades/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_metaspades/contigs_all/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metaspades/matrices/dist_matrix_<DATE_TIME>*.txt|Distance matrix between every pair of samples built over feature table using Bray-Curtis dissimilarity|
+|wd_metaspades/matrices/dist_matrix_<DATE_TIME>*_heatmap.png|Heatmap and dendrogram of samples based on distance matrix|
+
+Example of the resulting heatmap with dendrogram:
+
+<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/metaspades_heatmap.png" alt="example_metafast" height="300">
 
 
 ## Supervised feature extraction pipelines
