@@ -146,7 +146,7 @@ There are pipelines aimed to extract group-relevant features based on metadata a
 
 ### `metafx unique`
 
-Performs supervised feature extraction using group-specific k-mers.
+Performs supervised feature extraction using group-specific k-mers. K-mer is considered to be group-specific if it is present in at least _G_ samples of certain group and absent in all other samples.
 
 ~~~shell
 metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
@@ -179,35 +179,79 @@ metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
 
 ### `metafx stats`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs supervised feature extraction using statistically significant k-mers. 
+K-mer significance for a certain group is determined in two steps. 
+Firstly, Pearson's chi-squared test for homogeneity filters out k-mers, which have the same distribution between categories. 
+Secondly, for each pair of categories Mann–Whitney _U_ test is applied to select k-mers with different occurrences between categories.
+
+~~~shell
+metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0.05 --pmw 0.05
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+|**--phi2** &lt;float&gt;            |p-value for chi-squared test [default: 0.05]|
+|**--pmw** &lt;float&gt;             |p-value for Mann–Whitney test [default: 0.05]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_stats/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_stats/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_stats/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_stats/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+
 
 ### `metafx colored`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs supervised feature extraction using group-colored de Bruijn graph. 
+All k-mers are colored based on their relative occurrences in categories and further de Bruijn graph is split into colored components.
+
+> **Important!** This module supports up to 3 categories of samples. If you have more, consider using other modules of MetaFX.
+
+~~~shell
+metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --linear --n-comps 100 --perc 0.8
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+|**--total-coverage**                |if TRUE count k-mers occurrences in colored graph as total coverage in samples, otherwise as number of samples [default: False]|
+|**--separate**                      |if TRUE use only color-specific k-mers in components (does not work in **_--linear_** mode) [default: False]|
+|**--linear**                        |if TRUE extract only linear components choosing the best path on each graph fork [default: False]|
+|**--n-comps** &lt;int&gt;           |select not more than <int> components for each category [default: -1, means all components]|
+|**--perc** &lt;float&gt;            |relative abundance of k-mer in category to be considered color-specific [default: 0.9]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_colored/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_colored/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_colored/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_colored/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+
+
 
 
 ## Methods for classification and interpretation
