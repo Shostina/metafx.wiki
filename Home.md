@@ -162,7 +162,7 @@ metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
 |**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
-|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
 |**--min-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: 2]|
 |**--max-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: #{samples in category}/2 + 1]|
@@ -198,7 +198,7 @@ metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0
 |**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
-|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
 |**--phi2** &lt;float&gt;            |p-value for chi-squared test [default: 0.05]|
 |**--pmw** &lt;float&gt;             |p-value for Mann–Whitney test [default: 0.05]|
@@ -234,12 +234,12 @@ metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --l
 |**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
-|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: <path_to_file>\t<category> [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
 |**--total-coverage**                |if TRUE count k-mers occurrences in colored graph as total coverage in samples, otherwise as number of samples [default: False]|
 |**--separate**                      |if TRUE use only color-specific k-mers in components (does not work in **_--linear_** mode) [default: False]|
 |**--linear**                        |if TRUE extract only linear components choosing the best path on each graph fork [default: False]|
-|**--n-comps** &lt;int&gt;           |select not more than <int> components for each category [default: -1, means all components]|
+|**--n-comps** &lt;int&gt;           |select not more than &lt;int&gt; components for each category [default: -1, means all components]|
 |**--perc** &lt;float&gt;            |relative abundance of k-mer in category to be considered color-specific [default: 0.9]|
 |**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
 
@@ -260,106 +260,219 @@ metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --l
 
 There are pipelines for analysis of the feature extraction results. Methods for samples similarity visualisation and training machine learning models are implemented. Classification models can be trained to predict samples' properties based on extracted features and to efficiently process new samples from the same environment.
 
+> Results of one of feature extraction MetaFX modules are required for further analysis
+
 
 ### `metafx pca`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Performs PCA dimensionality reduction and visualisation of samples based on extracted features.
+
+~~~shell
+metafx pca -w wd_pca -f wd_stats/feature_table.tsv -i wd_stats/samples_categories.tsv --show
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**--name** &lt;filename&gt;         |name of output image in workDir [optional, default: pca]|
+|**--show**                          |if TRUE print samples' names on plot [optional, default: False]|
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_pca/pca.png                      |plot of 2-dimensional PCA in _png_ format|
+|wd_pca/pca.svg                      |plot of 2-dimensional PCA in _svg_ format|
+
+Example of the resulting PCA plot:
+
+<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/pca_stats.png" alt="example_pca" height="350">
 
 ### `metafx fit`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+Executes Random Forest machine learning algorithm to train classification model based on extracted features.
+
+~~~shell
+metafx fit -w wd_fit -f wd_unique/feature_table.tsv -i wd_unique/samples_categories.tsv
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: rf_model]|
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-
-### `metafx predict`
-
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-
-**Input parameters**
-
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-**Output files**
-
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-
-### `metafx fit_predict`
-
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-
-**Input parameters**
-
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-**Output files**
-
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-
-### `metafx cv`
-
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
-
-**Input parameters**
-
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
-
-**Output files**
-
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_fit/rf_model.joblib              |binary file with pre-trained classification model suitable for `metafx predict` module or further analysis|
 
 
 ### `metafx calc_features`
 
-TODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODOTODO
+This module processes new samples and counts feature values based on previously extracted features. 
+It can be used in the following case. A dataset with known samples categories have been processed, i.e. features were extracted and classification model was trained via `fit` or `cv` method. 
+Further new samples with unknown categories are needed to be studied. 
+Samples should be preprocessed with current `calc_features` method to get feature table, which can be used in `predict` module.
+
+
+~~~shell
+metafx calc_features -t 2 -m 4G -w wd_calc_features -k 21 -d wd_unique \
+        -i test_data/test_A_R1.fastq.gz test_data/test_A_R2.fastq.gz \
+           test_data/test_B_R1.fastq.gz test_data/test_B_R2.fastq.gz \
+           test_data/test_C_R1.fastq.gz test_data/test_C_R2.fastq.gz 
+~~~
 
 **Input parameters**
 
-|parameter                      |description                    |
-|:------------------------------|:------------------------------|
-|||
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filenames&gt;|list of reads files from single environment. FASTQ, FASTA, gzip- or bzip2-compressed [mandatory]|
+|**-d**, **--feature-dir** &lt;dirname&gt;|directory containing folders with `components.bin` file for each category and `categories_samples.tsv` file. Usually, it is `workDir/` from other MetaFX modules (`unique`, `stats`, `colored`, `metafast`, `metaspades`) [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+
 
 **Output files**
 
-|file                           |description                    |
-|:------------------------------|:------------------------------|
-|||
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_calc_features/feature_table.tsv  |tab-separated numeric features file: rows – features, columns – samples|
+
+
+
+### `metafx predict`
+
+Executes Random Forest machine learning method to classify new samples based on pre-trained model.
+Generally, `--feature-table` is obtained via MetaFX `calc_features` module and `--model` via MetaFX `fit` or `cv` module.
+
+~~~shell
+metafx predict -w wd_predict -f wd_calc_features/feature_table.tsv --model wd_fit/rf_model.joblib
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**--model** &lt;filename&gt;        |file with pre-trained classification model, obtained via `fit` or `cv` module (\"workDir/rf_model.joblib\" can be used) [mandatory]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; to check accuracy of predictions [optional, default: None]|
+|**--name** &lt;filename&gt;         |name of output file with samples predicted labels in workDir [optional, default: predictions]|
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_predict/predictions.tsv          |tab-separated file with 2 values in each row: &lt;sample name&gt;\t&lt;predicted category&gt;|
+
+Example of the resulting file:
+~~~shell
+$ cat wd_predict/predictions.tsv
+test_A  A
+test_C  C
+test_B  B
+~~~
+
+As expected, all samples' categories were correctly predicted consistent with the file names.
+
+
+### `metafx cv`
+
+Executes Random Forest machine learning algorithm to train classification model based on extracted features and check accuracy via cross-validation. 
+Optionally, it can perform grid search of optimal parameters for classification model based on cross-validation.
+
+~~~shell
+metafx cv -t 2 -w wd_cv -f wd_stats/feature_table.tsv -i wd_stats/samples_categories.tsv -n 2 --grid
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: 1]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**-n**, **--n-splits** &lt;int&gt;  |number of folds in cross-validation, must be at least 2 [optional, default: 5]|
+|**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: rf_model_cv]|
+|**--grid**                          |if TRUE, perform grid search of optimal parameters for classification model [optional, default: False]|
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_cv/rf_model_cv.joblib            |binary file with pre-trained classification model suitable for `metafx predict` module or further analysis|
+
+
+
+### `metafx fit_predict`
+
+
+Executes Random Forest machine learning algorithm to train classification model based on extracted features and immediately apply it to classify new samples.
+It can be used in case when all samples are available at the beginning of the study, but only a part of them is labeled. And the goal is to classify the rest samples.
+In that case `--feature-table` contains all samples, but `--metadata-file` contains information only about part of samples.
+
+To model such a situation, we will use `wd_colored/feature_table.tsv` with 12 samples. 
+Also, we need to create special `test_labels.tsv` file with only 6 samples labeled.
+
+```shell
+$ echo -e "1\tA\n11\tA\n2\tB\n22\tB\n3\tC\n33\tC" > test_labels.tsv
+$ cat test_labels.tsv 
+1	A
+11	A
+2	B
+22	B
+3	C
+33	C
+```
+
+~~~shell
+metafx fit_predict -w wd_fit_predict -f wd_colored/feature_table.tsv -i test_labels.tsv
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: model]|
+
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_fit_predict/model.joblib         |binary file with pre-trained classification model suitable for `metafx predict` module or further analysis|
+|wd_fit_predict/model.tsv            |tab-separated file with 2 values in each row: &lt;sample name&gt;\t&lt;predicted category&gt;|
+
+Example of the resulting file:
+~~~shell
+$ cat wd_fit_predict/model.tsv
+111 	A
+1111	A
+222 	B
+333 	C
+3333	C
+33333	C
+~~~
+
+As expected, all samples' categories were correctly predicted (true labels can be found in `wd_colored/samples_categories.tsv`).
+
 
 
 
