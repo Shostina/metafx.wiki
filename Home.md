@@ -41,6 +41,8 @@ To view the list of supported pipelines run `metafx -h` or `metafx --help`.
 
 To view help for launch options and input parameters for selected _pipeline_ run `metafx <pipeline> -h` or `metafx <pipeline> --help`.
 
+MetaFX supports both single-end and paired-end input files. For correct detection of paired-end reads, files should be named with suffixes "_R1"&"_R2" or "_r1"&"_r2" after sample name before extension. For example, `sample_r1.fastq`&`sample_r2.fastq`, or `reads_R1.fq.gz`&`reads_R2.fq.gz`.
+
 By running MetaFX a working directory is created (by default `./workDir/`).
 All intermediate files and final results are saved there.
 
@@ -218,7 +220,7 @@ metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0
 Performs supervised feature extraction using group-colored de Bruijn graph. 
 All k-mers are colored based on their relative occurrences in categories and further de Bruijn graph is split into colored components.
 
-> **Important!** This module supports up to 3 categories of samples. If you have more, consider using other modules of MetaFX.
+> **Important!** This module supports up to 3 categories of samples. If you have more, consider using other MetaFX modules.
 
 ~~~shell
 metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --linear --n-comps 100 --perc 0.8
