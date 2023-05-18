@@ -9,13 +9,18 @@ The idea behind **MetaFX** is to introduce the feature extraction algorithm spec
 
 # Installation
 
-To run MetaFX,  one need to clone repo with all binaries and add them to PATH.
+To run MetaFX,  one need to clone repo with all binaries.
 
 ```shell
 git clone https://github.com/ivartb/metafx_new
 cd metafx_new
-export PATH=bin:$PATH
 ```
+Then add MetaFX binary directory to path.
+
+```shell
+export PATH=/path/to/metafx/bin:$PATH
+```
+> For permanent use, add the above line to your ~/.profile or ~/.bashrc file.
 
 **Requirements:**
 * JRE 1.8 or higher
@@ -25,9 +30,10 @@ export PATH=bin:$PATH
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+* [coreutils](https://www.gnu.org/software/coreutils/) required for macOS (e.g. `brew install coreutils`)
 * If you want to use `metafx metaspades` pipeline, you will also need [SPAdes](https://cab.spbu.ru/software/spades/) software. Please follow their [installation instructions](https://github.com/ablab/spades#sec2) (not recommended for first-time use).
 
-Scripts have been tested under *Ubuntu 18.04 LTS* and *Ubuntu 20.04 LTS*, but should generally work on Linux/MacOS.
+Scripts have been tested under *Ubuntu 18.04 LTS*, *Ubuntu 20.04 LTS*, *macOS 11 Big Sur*, and *macOS 12 Monterey*, and should generally work on Linux/macOS.
 
 # Running instructions
 
