@@ -479,6 +479,40 @@ $ cat wd_fit_predict/model.tsv
 
 As expected, all samples' categories were correctly predicted (true labels can be found in `wd_colored/samples_categories.tsv`).
 
+## Helpful utilities
+
+There are modules to help to manipulate with data files and speed up MetaFX data processing.
+
+### `metafx extract_kmers`
+
+This module processes reads files and extract k-mers for each sample separately. 
+It can reduce running time and RAM usage of other MetaFX modules, if the directory with extracted k-mers provided to other modules with `--kmers-dir` parameter.
+
+~~~shell
+metafx extract_kmers -t 2 -m 4G -w wd_extract_kmers -k 21 \
+        -i test_data/test_A_R1.fastq.gz test_data/test_A_R2.fastq.gz \
+           test_data/test_B_R1.fastq.gz test_data/test_B_R2.fastq.gz \
+           test_data/test_C_R1.fastq.gz test_data/test_C_R2.fastq.gz
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filenames&gt;|list of reads files from single environment. FASTQ, FASTA, gzip- or bzip2-compressed [mandatory]|
+|**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
+
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_extract_kmers/kmers/             |directory with k-mers in binary format for each sample|
+|wd_extract_kmers/stats/             |directory with k-mers statistics for each sample|
 
 
 

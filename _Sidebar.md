@@ -15,4 +15,6 @@
     * [metafx predict](#metafx-predict)
     * [metafx cv](#metafx-cv)
     * [metafx fit_predict](#metafx-fit_predict)
+  * [Helpful utilities](#helpful-utilities)
+    * [metafx extract_kmers](#metafx-extract_kmers)
 * [Examples](#examples)
