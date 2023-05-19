@@ -21,7 +21,7 @@ Here is presented a _**MetaFX**_ tutorial based on simulated bacterial metagenom
 
 ## Input data
 
-#### System requirements
+### System requirements
 
 It is highly recommended to run this tutorial on computational cluster due to high resource requirements.
 
@@ -89,7 +89,7 @@ We can examine bacterial content with:
 ```shell
 cat data/species_distribution.tsv
 ```
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/tutorial/bacteria_distr.png" alt="tutorial_bacteria_distr" height="300">
+<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/tutorial/bacteria_distr.png" alt="tutorial_bacteria_distr" height="450">
 
 ## Feature extraction from train data
 
