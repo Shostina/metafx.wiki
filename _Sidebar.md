@@ -18,3 +18,4 @@
   * [Helpful utilities](#helpful-utilities)
     * [metafx extract_kmers](#metafx-extract_kmers)
 * [Examples](#examples)
+  * [MetaFX tutorial](https://github.com/ivartb/metafx_new/wiki/MetaFX-tutorial)

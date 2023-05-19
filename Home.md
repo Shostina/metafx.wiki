@@ -520,4 +520,4 @@ metafx extract_kmers -t 2 -m 4G -w wd_extract_kmers -k 21 \
 
 Minimal example is provided in the [README page](https://github.com/ivartb/metafx_new#examples).
 
-More sophisticated example is presented as a [jupyter notebook]() with links to input and output data, all commands and commentaries.
+More sophisticated example is presented at [MetaFX tutorial page](https://github.com/ivartb/metafx_new/wiki/MetaFX-tutorial) with links to input and output data, all commands and commentaries.
