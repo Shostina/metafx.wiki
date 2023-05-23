@@ -4,7 +4,7 @@ Welcome to **MetaFX** wiki page!
 
 The idea behind **MetaFX** is to introduce the feature extraction algorithm specific for metagenomics short reads data. It is capable of processing hundreds of samples 1-10 Gb each. The distinct property of suggest approach is the construction of meaningful features, which can not only be used to train classification model, but also can be further annotated and biologically interpreted.
 
-![pipeline](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/pipeline.png)
+![pipeline](https://raw.githubusercontent.com/ctlab/metafx/master/img/pipeline.png)
 
 
 # Installation
@@ -12,8 +12,8 @@ The idea behind **MetaFX** is to introduce the feature extraction algorithm spec
 To run MetaFX,  one need to clone repo with all binaries.
 
 ```shell
-git clone https://github.com/ivartb/metafx_new
-cd metafx_new
+git clone https://github.com/ctlab/metafx
+cd metafx
 ```
 Then add MetaFX binary directory to path.
 
@@ -57,7 +57,7 @@ All intermediate files and final results are saved there.
 
 MetaFX is a toolbox with a lot of modules divided into three groups:
 
-![idea](https://raw.githubusercontent.com/ivartb/metafx_new/master/img/idea.png)
+![idea](https://raw.githubusercontent.com/ctlab/metafx/master/img/idea.png)
 
 ## Unsupervised feature extraction pipelines
 
@@ -102,7 +102,7 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 
 Example of the resulting heatmap with dendrogram:
 
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/metafast_heatmap.png" alt="example_metafast" height="300">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/metafast_heatmap.png" alt="example_metafast" height="300">
 
 
 ### `metafx metaspades`
@@ -144,7 +144,7 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 
 Example of the resulting heatmap with dendrogram:
 
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/metaspades_heatmap.png" alt="example_metafast" height="300">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/metaspades_heatmap.png" alt="example_metafast" height="300">
 
 
 ## Supervised feature extraction pipelines
@@ -296,7 +296,7 @@ metafx pca -w wd_pca -f wd_stats/feature_table.tsv -i wd_stats/samples_categorie
 
 Example of the resulting PCA plot:
 
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/examples/pca_stats.png" alt="example_pca" height="350">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/pca_stats.png" alt="example_pca" height="350">
 
 ### `metafx fit`
 
@@ -518,6 +518,6 @@ metafx extract_kmers -t 2 -m 4G -w wd_extract_kmers -k 21 \
 
 # Examples
 
-Minimal example is provided in the [README page](https://github.com/ivartb/metafx_new#examples).
+Minimal example is provided in the [README page](https://github.com/ctlab/metafx#examples).
 
-More sophisticated example is presented at [MetaFX tutorial page](https://github.com/ivartb/metafx_new/wiki/MetaFX-tutorial) with links to input and output data, all commands and commentaries.
+More sophisticated example is presented at [MetaFX tutorial page](https://github.com/ctlab/metafx/wiki/MetaFX-tutorial) with links to input and output data, all commands and commentaries.

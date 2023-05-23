@@ -86,7 +86,7 @@ We can examine bacterial content with:
 ```shell
 cat data/species_distribution.tsv
 ```
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/tutorial/bacteria_distr.png" alt="tutorial_bacteria_distr" height="450">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/tutorial/bacteria_distr.png" alt="tutorial_bacteria_distr" height="450">
 
 ## Feature extraction from train data
 
@@ -175,7 +175,7 @@ metafx pca -w wd_pca -f wd_unique/feature_table.tsv -i wd_unique/samples_categor
 
 As a result, we obtain `wd_pca/pca.png` image, which clearly shows two separate clusters of **A** and **B** samples.
 
-<img src="https://raw.githubusercontent.com/ivartb/metafx_new/master/img/tutorial/pca.png" alt="tutorial_pca" height="350">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/tutorial/pca.png" alt="tutorial_pca" height="350">
 
 ### Prediction model training
 
