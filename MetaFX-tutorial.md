@@ -62,10 +62,10 @@ There are 40 samples in total. Each sample contains 10 random bacteria from a pr
 </tr>
 </table>
 
-Raw data can be download by [this link](<TODO>/metafx_tutorial/data.zip). Alternatively, you can run the following command:
+Raw data can be download by [this link](https://ctlab.itmo.ru/~aivanov/metafx_tutorial/data.zip). Alternatively, you can run the following command:
 
 ```shell
-wget <TODO>/metafx_tutorial/data.zip
+wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/data.zip
 ```
 
 Further we need to extract data and delete the archive:
@@ -106,10 +106,10 @@ metafx extract_kmers -t 6 -m 8G -w wd_kmers_train -k 31 -i data/reads/A_train_*.
 
 As a result `wd_kmers_train/` directory will be created, which stores `kmers/` folder with binary k-mers files for each sample. It can be provided to other MetaFX modules through `--kmers-dir` parameter.
 
-This step will take approximately 15 minutes with 6 threads, but can be further speed up, if you have more cores. Alternatively, you can download the resulting folder by [this link](<TODO>/metafx_tutorial/wd_kmers_train.zip) or by 
+This step will take approximately 15 minutes with 6 threads, but can be further speed up, if you have more cores. Alternatively, you can download the resulting folder by [this link](https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_kmers_train.zip) or by 
 
 ```shell
-wget <TODO>/metafx_tutorial/wd_kmers_train.zip
+wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_kmers_train.zip
 ```
 
 ### Unique features extraction
@@ -128,10 +128,10 @@ metafx unique -t 6 -m 8G -w wd_unique -k 31 -i data/train_dataset.txt --kmers-di
 
 #### Output files
 
-As a result, we obtain `wd_unique` directory with extracted features. This step will take approximately 20 minutes with 6 threads. Alternatively, you can download the resulting folder by [this link](<TODO>/metafx_tutorial/wd_unique.zip) or by 
+As a result, we obtain `wd_unique` directory with extracted features. This step will take approximately 20 minutes with 6 threads. Alternatively, you can download the resulting folder by [this link](https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_unique.zip) or by 
 
 ```shell
-wget <TODO>/metafx_tutorial/wd_unique.zip
+wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_unique.zip
 ```
 
 Directory contains:
@@ -205,10 +205,10 @@ metafx extract_kmers -t 6 -m 8G -w wd_kmers_test -k 31 -i data/reads/A_test_*.fa
 
 As a result `wd_kmers_test/` directory will be created, which stores `kmers/` folder with binary k-mers files for each sample. It can be provided to other MetaFX modules through `--kmers-dir` parameter.
 
-This step will take approximately 15 minutes with 6 threads, but can be further speed up, if you have more cores. Alternatively, you can download the resulting folder by [this link](<TODO>/metafx_tutorial/wd_kmers_test.zip) or by 
+This step will take approximately 15 minutes with 6 threads, but can be further speed up, if you have more cores. Alternatively, you can download the resulting folder by [this link](https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_kmers_test.zip) or by 
 
 ```shell
-wget <TODO>/metafx_tutorial/wd_kmers_test.zip
+wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_kmers_test.zip
 ```
 
 ### Test features calculation
@@ -221,10 +221,10 @@ metafx calc_features -t 6 -m 8G -w wd_calc_features -k 31 --kmers-dir wd_kmers_t
 
 #### Output files
 
-As a result, we obtain `wd_calc_features/feature_table.tsv` file with extracted features for test samples. This step will take approximately 1 minute with 6 threads. Alternatively, you can download the resulting folder by [this link](<TODO>/metafx_tutorial/wd_calc_features.zip) or by 
+As a result, we obtain `wd_calc_features/feature_table.tsv` file with extracted features for test samples. This step will take approximately 1 minute with 6 threads. Alternatively, you can download the resulting folder by [this link](https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_calc_features.zip) or by 
 
 ```shell
-wget <TODO>/metafx_tutorial/wd_calc_features.zip
+wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_calc_features.zip
 ```
 
 ## Test data prediction
