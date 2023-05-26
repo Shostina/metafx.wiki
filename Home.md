@@ -198,17 +198,17 @@ metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0
 
 **Input parameters**
 
-|parameter                           |description                    |
-|:-----------------------------------|:------------------------------|
-|**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: all]|
-|**-m**, **--memory** &lt;MEM&gt;    |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
-|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
-|**-k**, **--k** &lt;int&gt;         |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
-|**-i**, **--reads** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
+|parameter                              |description                    |
+|:--------------------------------------|:------------------------------|
+|**-t**, **--threads** &lt;int&gt;      |number of threads to use [default: all]|
+|**-m**, **--memory** &lt;MEM&gt;       |memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]|
+|**-w**, **--work-dir** &lt;dirname&gt; |working directory [default: workDir/]|
+|**-k**, **--k** &lt;int&gt;            |k-mer size (in nucleotides, maximum value is 31) [mandatory]|
+|**-i**, **--reads** &lt;filename&gt;   |tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
-|**--phi2** &lt;float&gt;            |p-value for chi-squared test [default: 0.05]|
-|**--pmw** &lt;float&gt;             |p-value for Mann–Whitney test [default: 0.05]|
-|**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+|**--pchi2** &lt;float&gt;              |p-value for chi-squared test [default: 0.05]|
+|**--pmw** &lt;float&gt;                |p-value for Mann–Whitney test [default: 0.05]|
+|**--kmers-dir** &lt;dirname&gt;        |directory with pre-computed k-mers for samples in binary format [optional]|
 
 
 **Output files**
