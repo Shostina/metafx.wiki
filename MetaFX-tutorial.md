@@ -317,4 +317,4 @@ These files can be visualised in BandageNG with the following steps:
 
 As a result, nucleotide sequences from features, used in classification model, will be shown on de Bruijn graph. You can select graph nodes and copy the corresponding sequences for annotation.
 
-<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/tutorial/bandage.png" alt="tutorial_bandage" height="350">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/tutorial/bandage.png" alt="tutorial_bandage" height="600">

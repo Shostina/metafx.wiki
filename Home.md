@@ -538,7 +538,7 @@ The resulting files can be visualised in BandageNG with the following steps:
 
 In our example we obtain the following result (with only 3 first steps possible):
 
-<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/bandage.png" alt="bandage" height="350">
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/bandage.png" alt="bandage" height="600">
 
 
 ## Helpful utilities
