@@ -32,6 +32,7 @@ pip install -r requirements.txt
 ```
 * [coreutils](https://www.gnu.org/software/coreutils/) required for macOS (e.g. `brew install coreutils`)
 * If you want to use `metafx metaspades` pipeline, you will also need [SPAdes](https://cab.spbu.ru/software/spades/) software. Please follow their [installation instructions](https://github.com/ablab/spades#sec2) (not recommended for first-time use).
+* If you want to use `metafx bandage` pipeline, you will also need [BandageNG](https://github.com/ctlab/BandageNG) software. Please follow [installation instructions in wiki](https://github.com/ctlab/metafx/wiki#metafx-bandage). Optionally, you may require SPAdes (see above).
 
 Scripts have been tested under *Ubuntu 18.04 LTS*, *Ubuntu 20.04 LTS*, *macOS 11 Big Sur*, and *macOS 12 Monterey*, and should generally work on Linux/macOS.
 
@@ -68,7 +69,7 @@ There are pipelines aimed to extract features from metagenomic dataset without a
 Performs unsupervised feature extraction and distance estimation via MetaFast (https://github.com/ctlab/metafast/).
 
 ~~~shell
-metafx metafast -t 2 -m 2G -w wd_metafast -k 21 -i test_data/test*.fastq.gz -b1 100 -b2 500
+metafx metafast -t 2 -m 4G -w wd_metafast -k 21 -i test_data/test*.fastq.gz -b1 100 -b2 500
 ~~~
 
 **Input parameters**
@@ -108,6 +109,8 @@ Example of the resulting heatmap with dendrogram:
 ### `metafx metaspades`
 
 Performs unsupervised feature extraction and distance estimation via metaSpades (https://cab.spbu.ru/software/meta-spades/)
+
+> NB: Requires SPAdes installation. Please follow their [installation instructions](https://github.com/ablab/spades#sec2)
 
 ~~~shell
 metafx metaspades -t 2 -m 4G -w wd_metaspades -k 21 -i test_data/test_*.fastq.gz -b1 500 -b2 5000
@@ -478,6 +481,65 @@ $ cat wd_fit_predict/model.tsv
 ~~~
 
 As expected, all samples' categories were correctly predicted (true labels can be found in `wd_colored/samples_categories.tsv`).
+
+
+### `metafx bandage`
+
+Performs preparation steps to visualise Machine Learning model and (optionally) the corresponding de Bruijn features graph in [BandageNG](https://github.com/ctlab/BandageNG). 
+If model has not been trained, can itself train classification model.
+
+Requires BandageNG installation. Here are instructions:
+
+1. Download the latest realised binary for your system (Linux or macOS): [https://github.com/ctlab/BandageNG/releases](https://github.com/ctlab/BandageNG/releases)
+2. Rename it to `BandageNG`
+3. Add the directory with `BandageNG` to PATH (For permanent use, add this line to your ~/.profile or ~/.bashrc file)
+```shell
+export PATH=/path/to/BandageNG/:$PATH
+```
+
+
+> Optionally: Requires SPAdes installation for de Bruijn graph construction (`--draw-graph`). Please follow their [installation instructions](https://github.com/ablab/spades#sec2)
+
+~~~shell
+metafx bandage -w wd_bandage -f wd_unique -n 20
+~~~
+
+**Input parameters**
+
+|parameter                           |description                    |
+|:-----------------------------------|:------------------------------|
+|**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
+|**-f**, **--feature-dir** &lt;dirname&gt;|directory containing folders with contigs for each category, feature_table.tsv and categories_samples.tsv files. Usually, it is workDir from other MetaFX modules (unique, stats, colored, metafast, metaspades) [mandatory]|
+|**--model** &lt;filename&gt;        |file with pre-trained classification model, obtained via 'fit' or 'cv' module ("workDir/rf_model.joblib" can be used) [optional, if set '-n', '-d', '-e' will be ignored]|
+|**-n**, **--n-estimators** &lt;int&gt;|number of estimators in classification model [optional]|
+|**-d**, **--max-depth** &lt;int&gt; |maximum depth of decision tree base estimator [optional]|
+|**-e**, **--estimator** [RF, ADA, GBDT]|classification model: RF – Random Forest, ADA – AdaBoost, GBDT – Gradient Boosted Decision Trees [optional, default: RF]|
+|**--draw-graph**                    |if TRUE performs de Bruijn graph construction by SPAdes to GFA format [default: False, requires SPAdes installation]|
+|**--gui**                           |if TRUE opens Bandage GUI and draw images. Does NOT work on servers with command line interface only [default: False]|
+|**--name** &lt;filename&gt;         |name of output file with tree model in text format in workDir [optional, default: tree_model]|
+
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_bandage/tree_model.txt           |pre-trained classification model in text format for visualisation in BandageNG|
+|wd_bandage/tree_model.joblib        |binary file with pre-trained classification model (created if new model was trained)|
+|wd_bandage/spades_graph/assembly_graph_with_scaffolds.gfa|de Bruijn graph from features for BandageNG visualisation|
+
+The resulting files can be visualised in BandageNG with the following steps:
+
+1. Open BandageNG program.
+2. _File → Load features forest:_ select `wd_bandage/tree_model.txt` file.
+3. In the left panel in _Features display_ section click _Draw features_ button. Classification model of decision trees will be displayed.
+4. _File → Load graph:_ select `wd_bandage/spades_graph/assembly_graph_with_scaffolds.gfa` file.
+5. In the left panel in _Graph drawing_ section click _Draw graph_ button. De Bruijn graph constructed from features will be displayed.
+6. Features from classification model can be matched to graph. Select vertices in trees in the right part of the screen and then click _Connect feature nodes with de bruijn nodes_ in the right panel.
+
+In our example we obtain the following result (with only 3 first steps possible):
+
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/examples/bandage.png" alt="bandage" height="350">
+
 
 ## Helpful utilities
 

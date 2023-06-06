@@ -15,6 +15,7 @@ Here is presented a _**MetaFX**_ tutorial based on simulated bacterial metagenom
   * [K-mers extraction for test data](#k-mers-extraction-for-test-data)
   * [Test features calculation](#test-features-calculation)
 * [Test data prediction](#test-data-prediction)
+* [Model and features visualisation](#model-and-features-visualisation)
 
 ## Input data
 
@@ -229,7 +230,7 @@ wget https://ctlab.itmo.ru/~aivanov/metafx_tutorial/wd_calc_features.zip
 
 ## Test data prediction
 
-Finally, we are ready to perform an analysis of test samples. We will use MetaFX `predict` module to get _hidden_ test samples categories based on extracted features and pre-trained model.
+Finally, we are ready to analyse test samples. We will use MetaFX `predict` module to get _hidden_ test samples categories based on extracted features and pre-trained model.
 
 ```shell
 metafx predict -w wd_predict -f wd_calc_features/feature_table.tsv --model wd_fit/rf_model.joblib -i data/test_labels.txt
@@ -278,3 +279,42 @@ Predictions accuracy compared with given labels:
    macro avg       0.95      0.95      0.95        20
 weighted avg       0.95      0.95      0.95        20
 ```
+
+
+## Model and features visualisation
+
+Additionally, we can visualise obtained features and trained classification model. 
+[BandageNG](https://github.com/ctlab/BandageNG) will allow us to connect features from decision trees to nodes in de Bruijn graph. 
+Thus, we can in depth analyse extracted features, their position in microbiome graph and their nucleotide sequences for biological insights.
+
+To run this, please follow [installation instructions in wiki](https://github.com/ctlab/metafx/wiki#metafx-bandage).
+
+```shell
+metafx bandage -w wd_bandage -f wd_unique/ -n 16 --draw-graph --gui
+```
+
+Use `--gui` option, only if you server has graphical interface. Otherwise, you will need to upload the output files and visualise them on another machine with graphical interface (e.g. personal computer).
+
+#### Output files
+
+As a result, we obtain `wd_bandage` directory. It contains:
+
+* `wd_bandage/tree_model.txt` – pre-trained classification model in text format for visualisation in BandageNG.
+* `wd_bandage/tree_model.joblib` – binary file with pre-trained classification model (created if new model was trained).
+* `wd_bandage/spades_graph/assembly_graph_with_scaffolds.gfa` – de Bruijn graph from features for BandageNG visualisation.
+
+These files can be visualised in BandageNG with the following steps:
+
+0. If you used `--gui` option, go to step 6.
+1. Open BandageNG program.
+2. _File → Load features forest:_ select `wd_bandage/tree_model.txt` file.
+3. In the left panel in _Features display_ section click _Draw features_ button. Classification model of decision trees will be displayed.
+4. _File → Load graph:_ select `wd_bandage/spades_graph/assembly_graph_with_scaffolds.gfa` file.
+5. In the left panel in _Graph drawing_ section click _Draw graph_ button. De Bruijn graph constructed from features will be displayed.
+6. Features from classification model can be matched to graph. Select vertices in trees in the right part of the screen and then click _Connect feature nodes with de bruijn nodes_ in the right panel.
+7. After a few minutes graph matching will be finished.
+8. In the left panel in _Features display_ section select _BLAST hits (class colours)_ color scheme.
+
+As a result, nucleotide sequences from features, used in classification model, will be shown on de Bruijn graph. You can select graph nodes and copy the corresponding sequences for annotation.
+
+<img src="https://raw.githubusercontent.com/ctlab/metafx/master/img/tutorial/bandage.png" alt="tutorial_bandage" height="350">
