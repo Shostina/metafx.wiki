@@ -315,7 +315,7 @@ metafx fit -w wd_fit -f wd_unique/feature_table.tsv -i wd_unique/samples_categor
 |:-----------------------------------|:------------------------------|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
-|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [mandatory]|
 |**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: rf_model]|
 
 **Output files**
@@ -414,7 +414,7 @@ metafx cv -t 2 -w wd_cv -f wd_stats/feature_table.tsv -i wd_stats/samples_catego
 |**-t**, **--threads** &lt;int&gt;   |number of threads to use [default: 1]|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
-|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [mandatory]|
 |**-n**, **--n-splits** &lt;int&gt;  |number of folds in cross-validation, must be at least 2 [optional, default: 5]|
 |**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: rf_model_cv]|
 |**--grid**                          |if TRUE, perform grid search of optimal parameters for classification model [optional, default: False]|
@@ -458,7 +458,7 @@ metafx fit_predict -w wd_fit_predict -f wd_colored/feature_table.tsv -i test_lab
 |:-----------------------------------|:------------------------------|
 |**-w**, **--work-dir** &lt;dirname&gt;|working directory [default: workDir/]|
 |**-f**, **--feature-table** &lt;filename&gt;|file with feature table in tsv format: rows – features, columns – samples ("workDir/feature_table.tsv" can be used) [mandatory]|
-|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [optional, default: None]|
+|**-i**, **--metadata-file** &lt;filename&gt;|tab-separated file with 2 values in each row: &lt;sample&gt;\t&lt;category&gt; ("workDir/samples_categories.tsv" can be used) [mandatory]|
 |**--name** &lt;filename&gt;         |name of output trained model in workDir [optional, default: model]|
 
 
