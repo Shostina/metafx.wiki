@@ -491,7 +491,7 @@ If model has not been trained, can itself train classification model.
 Requires BandageNG installation. Here are instructions:
 
 1. Download the latest realised binary for your system (Linux or macOS): [https://github.com/ctlab/BandageNG/releases](https://github.com/ctlab/BandageNG/releases)
-2. Rename it to `BandageNG`
+2. Rename it to `BandageNG` and make it executable (`chmod u+x BandageNG`)
 3. Add the directory with `BandageNG` to PATH (For permanent use, add this line to your ~/.profile or ~/.bashrc file)
 ```shell
 export PATH=/path/to/BandageNG/:$PATH
