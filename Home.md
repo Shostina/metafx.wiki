@@ -97,7 +97,8 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 |wd_metafast/categories_samples.tsv  |tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
 |wd_metafast/samples_categories.tsv  |tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
 |wd_metafast/feature_table.tsv       |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_metafast/contigs_all/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metafast/contigs_all/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metafast/contigs_all/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 |wd_metafast/matrices/dist_matrix_<DATE_TIME>.txt|Distance matrix between every pair of samples built over feature table using Bray-Curtis dissimilarity|
 |wd_metafast/matrices/dist_matrix_<DATE_TIME>_heatmap.png|Heatmap and dendrogram of samples based on distance matrix|
 
@@ -141,7 +142,8 @@ For backward compatibility with _supervised_ feature extraction, every sample be
 |wd_metaspades/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
 |wd_metaspades/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
 |wd_metaspades/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_metaspades/contigs_all/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metaspades/contigs_all/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_metaspades/contigs_all/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 |wd_metaspades/matrices/dist_matrix_<DATE_TIME>*.txt|Distance matrix between every pair of samples built over feature table using Bray-Curtis dissimilarity|
 |wd_metaspades/matrices/dist_matrix_<DATE_TIME>*_heatmap.png|Heatmap and dendrogram of samples based on distance matrix|
 
@@ -185,7 +187,8 @@ metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
 |wd_unique/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
 |wd_unique/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
 |wd_unique/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_unique/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_unique/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_unique/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 
 
 ### `metafx stats`
@@ -221,7 +224,8 @@ metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0
 |wd_stats/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
 |wd_stats/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
 |wd_stats/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_stats/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_stats/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_stats/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 
 
 ### `metafx colored`
@@ -260,7 +264,8 @@ metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --l
 |wd_colored/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
 |wd_colored/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
 |wd_colored/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
-|wd_colored/contigs_&lt;category&gt;/seq-builder-many/sequences/component.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_colored/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_colored/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 
 
 
