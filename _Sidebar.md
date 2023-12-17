@@ -6,6 +6,7 @@
     * [metafx metaspades](https://github.com/ctlab/metafx/wiki#metafx-metaspades)
   * [Supervised feature extraction pipelines](https://github.com/ctlab/metafx/wiki#supervised-feature-extraction-pipelines)
     * [metafx unique](https://github.com/ctlab/metafx/wiki#metafx-unique)
+    * [metafx chisq](https://github.com/ctlab/metafx/wiki#metafx-chisq)
     * [metafx stats](https://github.com/ctlab/metafx/wiki#metafx-stats)
     * [metafx colored](https://github.com/ctlab/metafx/wiki#metafx-colored)
   * [Methods for classification and interpretation](https://github.com/ctlab/metafx/wiki#methods-for-classification-and-interpretation)

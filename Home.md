@@ -86,7 +86,7 @@ metafx metafast -t 2 -m 4G -w wd_metafast -k 21 -i test_data/test*.fastq.gz -b1 
 |**-b1**, **--min-comp-size** &lt;int&gt;|minimum size of extracted components (features) in k-mers [default: 1000]|
 |**-b2**, **--max-comp-size** &lt;int&gt;|maximum size of extracted components (features) in k-mers [default: 10000]|
 |**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
-
+|**--skip-graph**                    |if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
 
 **Output files**
 
@@ -132,6 +132,7 @@ metafx metaspades -t 2 -m 4G -w wd_metaspades -k 21 -i test_data/test_*.fastq.gz
 |**-b1**, **--min-comp-size** &lt;int&gt;|minimum size of extracted components (features) in k-mers [default: 1000]|
 |**-b2**, **--max-comp-size** &lt;int&gt;|maximum size of extracted components (features) in k-mers [default: 10000]|
 |**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+|**--skip-graph**                    |if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
 
 **Output files**
 
@@ -177,7 +178,9 @@ metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
 |**--min-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: 2]|
 |**--max-samples** &lt;int&gt;       |k-mer is considered group-specific if present in at least G samples of that group. G iterates in range [--min-samples; --max-samples] [default: #{samples in category}/2 + 1]|
+|**--depth** &lt;int&gt;             |depth of de Bruijn graph traversal from pivot k-mers in number of branches [default: 1]|
 |**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+|**--skip-graph**                    |if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
 
 
 **Output files**
@@ -189,6 +192,43 @@ metafx unique -t 2 -m 4G -w wd_unique -k 21 -i test_data/sample_list_train.txt
 |wd_unique/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
 |wd_unique/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
 |wd_unique/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
+
+### `metafx chisq`
+
+Performs supervised feature extraction using chi-squared test for selection top significant k-mers. 
+K-mer significance for a certain group is determined in two steps. 
+Firstly, all k-mers are sorted based on p-value of chi-squared test. 
+Secondly, top _N_ k-mers are selected for each category (total _N_ k-mers are selected in case of 2 or 3 categories).
+
+~~~shell
+metafx chisq -t 2 -m 4G -w wd_chisq -k 21 -i test_data/sample_list.txt -n 1000
+~~~
+
+**Input parameters**
+
+|parameter                               | description                                                                                     |
+|:-------------------------------------- | :-----------------------------------------------------------------------------------------------|
+|**-t**, **--threads** &lt;int&gt;       | number of threads to use [default: all]                                                         |
+|**-m**, **--memory** &lt;MEM&gt;        | memory to use (values with suffix: 1500M, 4G, etc.)  [default: 90% of free RAM]                 |
+|**-w**, **--work-dir** &lt;dirname&gt;  | working directory [default: workDir/]                                                           |
+|**-k**, **--k** &lt;int&gt;             | k-mer size (in nucleotides, maximum value is 31) [mandatory]                                    |
+|**-i**, **--reads** &lt;filename&gt;    | tab-separated file with 2 values in each row: &lt;path_to_file&gt;\t&lt;category&gt; [mandatory]|
+|**-n**, **--num-kmers** &lt;int&gt;     | number of most specific k-mers to be extracted [mandatory]                                      |
+|**-b**, **--bad-frequency** &lt;int&gt; | maximal frequency for a k-mer to be assumed erroneous [default: 1]                              |
+|**--depth** &lt;int&gt;                 | depth of de Bruijn graph traversal from pivot k-mers in number of branches [default: 1]|
+|**--kmers-dir** &lt;dirname&gt;         | directory with pre-computed k-mers for samples in binary format [optional]|
+|**--skip-graph**                        | if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
+
+
+**Output files**
+
+|file                                |description                    |
+|:-----------------------------------|:------------------------------|
+|wd_stats/categories_samples.tsv|tab-separated file with 3 columns: &lt;category&gt;\t&lt;present_samples&gt;\t&lt;absent_samples&gt;|
+|wd_stats/samples_categories.tsv|tab-separated file with 2 columns: &lt;sample_name&gt;\t&lt;category&gt;                            |
+|wd_stats/feature_table.tsv     |tab-separated numeric features file: rows – features, columns – samples                             |
+|wd_stats/contigs_&lt;category&gt;/components.seq.fasta|contigs in FASTA format as features (suitable for annotation and biological interpretation)|
+|wd_stats/contigs_&lt;category&gt;/components-graph.gfa|de Bruijn graph of features in GFA format (suitable for visualisation in Bandage)|
 
 
 ### `metafx stats`
@@ -214,7 +254,9 @@ metafx stats -t 2 -m 4G -w wd_stats -k 21 -i test_data/sample_list.txt --pchi2 0
 |**-b**, **--bad-frequency** &lt;int&gt;|maximal frequency for a k-mer to be assumed erroneous [default: 1]|
 |**--pchi2** &lt;float&gt;              |p-value for chi-squared test [default: 0.05]|
 |**--pmw** &lt;float&gt;                |p-value for Mann–Whitney test [default: 0.05]|
+|**--depth** &lt;int&gt;                |depth of de Bruijn graph traversal from pivot k-mers in number of branches [default: 1]|
 |**--kmers-dir** &lt;dirname&gt;        |directory with pre-computed k-mers for samples in binary format [optional]|
+|**--skip-graph**                       |if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
 
 
 **Output files**
@@ -255,6 +297,7 @@ metafx colored -t 2 -m 4G -w wd_colored -k 21 -i test_data/sample_list_3.txt --l
 |**--n-comps** &lt;int&gt;           |select not more than &lt;int&gt; components for each category [default: -1, means all components]|
 |**--perc** &lt;float&gt;            |relative abundance of k-mer in category to be considered color-specific [default: 0.9]|
 |**--kmers-dir** &lt;dirname&gt;     |directory with pre-computed k-mers for samples in binary format [optional]|
+|**--skip-graph**                    |if TRUE skip de Bruijn graph and fasta construction from components [default: False]|
 
 
 **Output files**
