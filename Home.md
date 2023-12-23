@@ -625,7 +625,7 @@ metafx extract_kmers -t 2 -m 4G -w wd_extract_kmers -k 21 \
 |wd_extract_kmers/stats/             |directory with k-mers statistics for each sample|
 
 
-### `tax_to_csv.py`
+### `tax_to_csv`
 
 This module transform taxonomy from kraken2 to CSV file whose format is compatible with [ctlab/BandageNG](https://github.com/ctlab/BandageNG). Output CSV file can be visualized in BandageNG like CSV data [(description)](https://github.com/ctlab/BandageNG/wiki#csv-data).
 Input file should contain output from [karaken2](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown) called with _--use-names_ parameter. To run this script you should use python3 and library [ete3](http://etetoolkit.org/).
